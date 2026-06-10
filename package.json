@@ -1,0 +1,41 @@
+{
+  "name": "silcap2",
+  "version": "1.0.0",
+  "description": "실캡쳐2 - 영역 선택 캡쳐",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.silcap2.app",
+    "productName": "실캡쳐2",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "실캡쳐2",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico",
+      "deleteAppDataOnUninstall": true,
+      "runAfterFinish": true
+    },
+    "files": [
+      "main.js",
+      "selector.html"
+    ],
+    "extraResources": [
+      { "from": "icon.ico", "to": "icon.ico" }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^42.4.0",
+    "electron-builder": "^26.15.2"
+  }
+}
